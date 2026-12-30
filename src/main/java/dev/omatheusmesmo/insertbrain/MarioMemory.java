@@ -19,6 +19,7 @@ final class MarioMemory {
     private static final int PLAYER_STATE = 0x0E;
     private static final int ENEMY_ACTIVE = 0x0F;
     private static final int FLOAT_STATE = 0x1D;
+    private static final int ENEMY_STATE = 0x1E;
     private static final int SPEED_X = 0x57;
     private static final int ENEMY_SPEED_X = 0x58;
     private static final int PAGE_X = 0x6D;
@@ -42,6 +43,8 @@ final class MarioMemory {
     private static final int DYING = 0x0B;
     private static final int SLIDING_DOWN_THE_POLE = 3;
     private static final int LIVES_AT_THE_START = 2;
+    private static final int STOMPED = 4;
+    private static final int KNOCKED_OUT = 0x20;
 
     private final Bus bus;
 
@@ -102,6 +105,12 @@ final class MarioMemory {
 
     boolean hasEnemy(int slot) {
         return peek(ENEMY_ACTIVE + slot) != 0;
+    }
+
+    /** @return Whether Mario jumped on this enemy, or hit it with something else. */
+    boolean isDefeated(int slot) {
+        int state = peek(ENEMY_STATE + slot);
+        return hasEnemy(slot) && (state == STOMPED || (state & KNOCKED_OUT) != 0);
     }
 
     int enemyX(int slot) {

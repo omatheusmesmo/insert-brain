@@ -7,6 +7,7 @@ import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 
 import java.io.IOException;
 import java.nio.file.Path;
+import java.util.stream.IntStream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -50,5 +51,33 @@ class GameTest {
 
         assertEquals(first, used.playLevel(network, Training.random(7)));
         assertTrue(first.distance() > 0);
+    }
+
+    @Test
+    @DisplayName("a try from a snapshot begins where the snapshot was taken and always goes the same way")
+    void continuesFromASnapshot() throws IOException {
+        Game game = new Game(rom);
+        LevelRun.Snapshot snapshot = IntStream.range(0, 100)
+                .mapToObj(seed -> game.playLevelFrom(null, hopper(), Training.random(seed)).snapshots())
+                .filter(found -> !found.isEmpty())
+                .findFirst().orElseThrow().getLast();
+
+        LevelRun once = game.playLevelFrom(snapshot, hopper(), Training.random(5));
+        LevelRun again = new Game(rom).playLevelFrom(snapshot, hopper(), Training.random(5));
+
+        assertEquals(snapshot.x(), once.from());
+        assertTrue(once.attempt().distance() >= snapshot.x());
+        assertEquals(once.attempt(), again.attempt());
+    }
+
+    /** Runs, and jumps again each time it has let the button go. */
+    private static Network hopper() {
+        float[] weights = new float[Network.WEIGHTS];
+        int outputs = (Senses.SIZE + 1) * Network.HIDDEN;
+        int jumpedBefore = Senses.SIZE - Move.ALL.length + Move.RUNNING_JUMP.ordinal();
+        weights[jumpedBefore * Network.HIDDEN] = 1;
+        weights[outputs + Move.RUN.ordinal()] = 1;
+        weights[outputs + Network.HIDDEN * Move.ALL.length + Move.RUNNING_JUMP.ordinal()] = 0.5f;
+        return new Network(weights);
     }
 }
