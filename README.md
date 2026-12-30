@@ -16,6 +16,8 @@ A small neural network that learns to play Super Mario Bros. from zero. Plain Ja
 
 [How the training works and why](docs/methodology.md) has the details, the papers behind them and what this project does not prove.
 
+[What the literature says about our score](docs/research.md) has the ideas for the next experiments.
+
 ## Run it
 
 You need Java 25, Maven and your own cartridge file with Super Mario Bros. and Duck Hunt. This project does not contain any game and does not say where to get one.

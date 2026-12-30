@@ -1,0 +1,42 @@
+# What the literature says about our score, and what we will try
+
+Written on 30 December 2026, while experiment 002 was running and stuck. At that point its best networks reached about 950 pixels in training, but the exam gave a mean of only 706, against about 3,160 for the pole.
+
+## What is wrong today
+
+1. **Luck becomes a parent.** A network plays the level twice, and the best of 64 noisy scores is usually a lucky one. The champion of generation 5 ended 30 more tries anywhere from the first enemy, at about 300, to 749.
+2. **Dying quickly pays.** Time costs 0.1 per frame also in a try that fails. Two networks stop at the same pipe, and the one that throws itself at an enemy gets up to 18 points more than the one that keeps trying for three seconds. Time should only matter between two finished tries.
+3. **The score and the exam want different things.** A network that always dies at 3,000 scores 3,000. One that finishes a quarter of its tries and dies at 700 in the others scores about 1,565, and it is the one that we want. The bonus for the pole has to be worth more than the distance that is lost on the way to learning it.
+4. **One path wins too early.** All parents come from the eight best scores, so the population soon has one way of playing, with its one way of failing.
+
+## What others found
+
+| Paper | What they did | What it means here |
+|---|---|---|
+| [Such et al., 2017](https://arxiv.org/abs/1712.06567) | Play the 10 best networks of each generation 30 more times and choose the elite by the mean, counting those frames as training | A final among the best before anyone becomes a parent |
+| [Ng, Harada and Russell, 1999](http://luthuli.cs.uiuc.edu/~daf/courses/Games/AIpapers/ml99-shaping.pdf) | Show how helpful extra rewards change what is optimal: a bicycle agent that was paid for riding towards the goal learned to ride in circles. Rewards built from the difference of a potential avoid it | Distance is a guide, and finishing is the goal. A guide must never be worth more than the goal |
+| [Lehman and Stanley, 2011](https://gwern.net/doc/reinforcement-learning/exploration/2011-lehman.pdf) | On a deceptive maze, rewarding the distance to the goal solved 3 of 40 runs, random selection 4, and rewarding only new behaviour 39 | Getting stuck at a pipe is a small version of that maze. If the score stops helping, look for something different and not for something better |
+| [Conti et al., 2017](https://arxiv.org/abs/1712.06560) | Mix score and novelty by rank, and give novelty more weight only while the score does not improve | The cheap way to use novelty: only when stuck |
+| [Boldi et al., 2023](https://arxiv.org/abs/2311.02283) | Split one score into many and choose parents with lexicase selection, which looks at them one by one in random order. It keeps specialists alive | The network that is best at one pipe becomes a parent, even if it is bad elsewhere |
+| [Salimans and Chen, 2018](https://arxiv.org/abs/1812.03381) | Begin each try at a moment of a recorded run, first near its end, and move the start back once the agent does well from there | Practise the hard part without replaying the easy one each time |
+| [Ecoffet et al., 2019](https://arxiv.org/abs/1901.10995) | Remember the places that were reached, go back to them and explore from there | The start states can come from our own networks, so nobody has to show them how to play |
+
+The closest project, [SuperMarioBros-AI](https://github.com/Chrispresso/SuperMarioBros-AI), shows a network that finishes 1-1 in generation 258, with a population of about 100. Its score is `distance^1.8 - frames^1.5`, plus 1,000,000 for winning. So the bonus of the goal is far above everything else there, and a hundred generations without a finish are nothing strange.
+
+## What we will try
+
+One change at a time, each against the one before it, with the same time and the same seeds. A comparison needs at least three seeds. With one, it is only a hint.
+
+| Experiment | Change | We expect |
+|---|---|---|
+| 003 | A final: the 16 best networks play 6 more tries before they become parents | The score of the training gets closer to the exam, and the exam rises more steadily |
+| 004 | A score that pays for what we want: time only counts in finished tries, and the pole is worth 10,000 | Little until someone finishes, and then a faster rise of the share of finished runs |
+| 005 | Start some tries at places that the population has reached, more often where it fails | The largest gain, because most frames are now spent on the part that it already knows |
+| 006 | Lexicase selection, with each starting place as a case of its own | Fewer generations stuck in one place |
+| 007 | Novelty when the exam has not improved for some generations | Only if 005 and 006 are not enough |
+
+An experiment that does not help is written down and taken out again.
+
+## Why not a library
+
+[Jenetics](https://github.com/jenetics/jenetics) is an active library for genetic algorithms in Java. Our own evolution has fewer than 80 lines, and most of the ideas above are about how to score a noisy game, which a library leaves to its user anyway. It will be compared once the level is passed, with the same time and seeds. For methods with gradients, such as PPO, a library like DJL would be the first choice.
