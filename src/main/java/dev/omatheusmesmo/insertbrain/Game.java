@@ -36,11 +36,13 @@ final class Game {
     private final byte[] selection;
     private final byte[] level;
 
-    private Consumer<Nes> onFrame = nes -> { };
+    private Consumer<Nes> onFrame;
+    private boolean complete;
     private long frames;
 
     Game(Path rom) throws IOException {
         nes = new Nes(new RomLoader().loadRom(rom.toString()));
+        nes.apu().setRecording(false);
         memory = new MarioMemory(nes.bus());
         powerOn = nes.saveState();
         hold(Move.NOTHING, FRAMES_UNTIL_THE_SELECTION);
@@ -58,6 +60,7 @@ final class Game {
     /** @param action receives the console after each frame, for example to record the picture. */
     void onFrame(Consumer<Nes> action) {
         onFrame = action;
+        nes.apu().setRecording(true);
     }
 
     /** @return All frames that this console ran. */
@@ -84,8 +87,20 @@ final class Game {
         return playLevel(new Player(network, random), begin(level, random));
     }
 
-    /** Turns the console on and leaves everything to the network, until level 1-2 begins. */
+    /**
+     * Turns the console on and leaves everything to the network, until level 1-2 begins. The console does all its work
+     * here, also the part that nobody sees, because these runs are the ones that count.
+     */
     Attempt playFromPowerOn(Network network, RandomGenerator random) {
+        complete = true;
+        try {
+            return playEverything(network, random);
+        } finally {
+            complete = false;
+        }
+    }
+
+    private Attempt playEverything(Network network, RandomGenerator random) {
         long start = begin(powerOn, random);
         Player player = new Player(network, random);
         while (!memory.isPlaying() || memory.screen() != Screen.LEVEL) {
@@ -146,9 +161,15 @@ final class Game {
     }
 
     private void runFrame() {
-        nes.runFrame();
         frames++;
-        onFrame.accept(nes);
+        if (onFrame != null) {
+            nes.runFrame();
+            onFrame.accept(nes);
+        } else if (complete) {
+            nes.runFrame();
+        } else {
+            nes.runFrameUnseen();
+        }
     }
 
     private final class Player {
