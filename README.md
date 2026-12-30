@@ -20,10 +20,10 @@ A small neural network that learns to play Super Mario Bros. from zero. Plain Ja
 
 You need Java 25, Maven and your own cartridge file with Super Mario Bros. and Duck Hunt. This project does not contain any game and does not say where to get one.
 
-Install the emulator, which for now needs a branch:
+Install the emulator from its source, because the release 0.1.0 does not have what the training needs yet:
 
 ```shell
-git clone --branch feat/unseen-frames https://github.com/omatheusmesmo/selfmat-nes
+git clone https://github.com/omatheusmesmo/selfmat-nes
 mvn -f selfmat-nes/pom.xml install -DskipTests
 ```
 
