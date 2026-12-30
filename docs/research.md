@@ -25,17 +25,25 @@ The closest project, [SuperMarioBros-AI](https://github.com/Chrispresso/SuperMar
 
 ## What we will try
 
-One change at a time, each against the one before it, with the same time and the same seeds. A comparison needs at least three seeds. With one, it is only a hint.
+Each recipe adds one change to the one before it. All of them play the same number of frames, which is fairer than the same time on a busy computer, and all meet the same three seeds. At the end the champion plays 100 complete runs with random numbers that nothing else used, and only that verdict is compared.
 
-| Experiment | Change | We expect |
+| Recipe | Change | We expect |
 |---|---|---|
-| 003 | A final: the 16 best networks play 6 more tries before they become parents | The score of the training gets closer to the exam, and the exam rises more steadily |
-| 004 | A score that pays for what we want: time only counts in finished tries, and the pole is worth 10,000 | Little until someone finishes, and then a faster rise of the share of finished runs |
-| 005 | Start some tries at places that the population has reached, more often where it fails | The largest gain, because most frames are now spent on the part that it already knows |
-| 006 | Lexicase selection, with each starting place as a case of its own | Fewer generations stuck in one place |
-| 007 | Novelty when the exam has not improved for some generations | Only if 005 and 006 are not enough |
+| `plain` | None, this is what experiments 001 and 002 used | |
+| `final` | The 16 best networks play 6 more tries before they become parents | The score of the training gets closer to the exam, and the exam rises more steadily |
+| `final,goal` | Time only counts in finished tries, and the pole is worth 10,000 | Little until someone finishes, and then a faster rise of the share of finished runs |
+| `final,goal,places` | Half of the tries begin at places that the population has reached, more often where it fails | The largest gain, because most frames are now spent on the part that it already knows |
+| `final,goal,places,stomp` | 100 points for each defeated enemy, each one once | Fewer deaths by enemies, which are the most common end today |
 
-An experiment that does not help is written down and taken out again.
+The last one was Matheus's idea. It is also a test of the warning by Ng and others: a reward for something on the way can become the goal. That is why an enemy counts once, and why a hunter who defeats 20 enemies still gets less than somebody who only finishes.
+
+Three seeds are few. They can show a large difference, not a small one, so the results will be shown one by one and not only as a mean.
+
+Later, if these are not enough: lexicase selection with each place as a case of its own, and novelty when the exam does not improve.
+
+After the level is passed comes style: breaking blocks, coins and the mushroom, with the points of the game itself as the score, starting from the champion. The network needs two things for that which it does not have yet: it cannot tell a question block from the ground, and it cannot jump without running to the right.
+
+An idea that does not help is written down and taken out again.
 
 ## Why not a library
 

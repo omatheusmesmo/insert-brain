@@ -33,6 +33,8 @@ Evolution was chosen over methods with gradients, such as PPO [9], for three rea
 
 ### The score
 
+This is the first one, `plain`. [The research](research.md) found mistakes in it, and the recipes there change it.
+
 - Level: the furthest position in pixels, 1,000 more for the pole, minus 0.1 per frame.
 - Menus: 200 for each screen left behind, minus 0.1 per frame.
 
@@ -47,7 +49,7 @@ The menus and the level are trained from saved states of the console, so no time
 1. **No memorising.** The console does exactly the same for the same buttons, so a network could learn one sequence by heart. Each try begins after a random wait of 0 to 31 frames, much like the random start of up to 30 frames in [1], and each decision has a chance of 10% to be ignored, which keeps the previous move. The second one is the idea of the "sticky actions" [3], but **milder than what that paper recommends**: it uses 25%, drawn in each frame, and here it is 10%, drawn once per decision of 4 frames. The final exam should also report the stricter setting.
 2. **Same luck for everyone.** In a generation all networks meet the same waits and the same draws for ignored decisions, so a difference between two scores says more about the networks. The next generation gets new ones.
 3. **A separate exam.** Every 5 generations the best network plays 20 complete runs from the power button, with random numbers from a seed that no training uses. The numbers of the training are never reported as results.
-4. **The champion is chosen with the exam, so the exam is a little kind to it.** The final result needs a new exam with other seeds and more runs, once.
+4. **The champion is chosen with the exam, so the exam is a little kind to it.** So each training ends with a verdict: 100 complete runs of the champion with random numbers that nothing else uses.
 5. **More than one training.** A single seed can be lucky [4]. The final claim needs several, with all of them shown and an interval instead of only an average [5].
 6. **Everything is written down.** Configuration, seed, commit, hash of the cartridge and the measures of each generation, including the runs that failed [4, 6].
 7. **Results on the complete emulator.** Training may use faster modes of the emulator. The exam does not.

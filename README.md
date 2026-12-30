@@ -29,14 +29,14 @@ git clone https://github.com/omatheusmesmo/selfmat-nes
 mvn -f selfmat-nes/pom.xml install -DskipTests
 ```
 
-Then build this project and train for 30 minutes with the seed 1:
+Then build this project and train for 5 million frames with the seed 1, which takes about 45 minutes with 4 threads here:
 
 ```shell
 mvn package dependency:build-classpath -Dmdep.outputFile=target/classpath.txt
-MARIO_ROM=my-cartridge.nes scripts/train.sh first 30 1
+MARIO_ROM=my-cartridge.nes scripts/train.sh first 5 1
 ```
 
-The results go to `runs/first`: what was measured in each generation, the exams, and the weights of the champion.
+The results go to `runs/first`: what was measured in each generation, the exams, the weights of the champion, and its verdict in 100 complete runs. The script explains its other options, such as the recipe of ideas to use.
 
 ## License
 
