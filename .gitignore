@@ -1,0 +1,9 @@
+target/
+runs/
+*.nes
+*.zip
+.classpath
+.project
+.settings/
+.idea/
+*.iml

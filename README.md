@@ -1,0 +1,41 @@
+# insert-brain
+
+A small neural network that learns to play Super Mario Bros. from zero. Plain Java, on the CPU, inside [an emulator that is also written in Java](https://github.com/omatheusmesmo/selfmat-nes).
+
+**The goal:** turn the console on and touch nothing. The network chooses the game in the first menu, presses Start at the title and plays until it passes level 1-1.
+
+> **Status:** the training works and has not finished the level yet. The [experiments](experiments) say where it is.
+
+## How it works
+
+- **No machine learning library.** The network has 4,264 weights in one `float[]`. It begins with random numbers.
+- **It learns by evolution.** Many networks play, the best ones have slightly changed copies, and the others go away. Nobody shows it how to play.
+- **It reads the memory of the game**, not the picture: the blocks around Mario, the nearest enemies and his speed.
+- **It cannot learn a sequence of buttons by heart.** Each try begins after a random wait, and one in ten decisions is ignored.
+- **The exam is separate from the training.** It uses random numbers that no training ever saw.
+
+[How the training works and why](docs/methodology.md) has the details, the papers behind them and what this project does not prove.
+
+## Run it
+
+You need Java 25, Maven and your own cartridge file with Super Mario Bros. and Duck Hunt. This project does not contain any game and does not say where to get one.
+
+Install the emulator, which for now needs a branch:
+
+```shell
+git clone --branch feat/unseen-frames https://github.com/omatheusmesmo/selfmat-nes
+mvn -f selfmat-nes/pom.xml install -DskipTests
+```
+
+Then build this project and train for 30 minutes with the seed 1:
+
+```shell
+mvn package dependency:build-classpath -Dmdep.outputFile=target/classpath.txt
+MARIO_ROM=my-cartridge.nes scripts/train.sh first 30 1
+```
+
+The results go to `runs/first`: what was measured in each generation, the exams, and the weights of the champion.
+
+## License
+
+[Apache-2.0](LICENSE). Super Mario Bros., Duck Hunt and NES belong to Nintendo, which has nothing to do with this project.
