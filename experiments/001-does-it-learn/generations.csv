@@ -1,0 +1,5 @@
+generation,seconds,frames,best,median,best_distance,median_distance,finished,through_menu
+0,46,52003,511,197,594,40,0,1
+1,128,126494,684,268,691,307,0,6
+2,173,172969,801,445,587,291,0,23
+3,208,211225,1071,683,740,306,0,44
