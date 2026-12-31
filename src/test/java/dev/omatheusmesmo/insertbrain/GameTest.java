@@ -41,6 +41,15 @@ class GameTest {
     }
 
     @Test
+    @DisplayName("somebody who presses nothing stays at the selection of the game")
+    void waitsForSomebodyToChoose() throws IOException {
+        Attempt attempt = new Game(rom).playMenu(new Network(new float[Network.WEIGHTS]), Training.random(1));
+
+        assertEquals(Attempt.End.STUCK_AT_THE_SELECTION, attempt.end());
+        assertEquals(0, attempt.screensLeft());
+    }
+
+    @Test
     @DisplayName("a try does not depend on the ones before it")
     void triesAreIndependent() throws IOException {
         Game used = new Game(rom);

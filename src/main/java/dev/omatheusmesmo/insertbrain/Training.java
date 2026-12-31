@@ -40,8 +40,13 @@ public final class Training {
     private static final int RUNS_FOR_THE_VERDICT = 100;
     private static final long VERDICT_SEED = 0xF1A6_901EL;
 
+    /**
+     * The menus come first, because no distance in the level is worth anything to a network that cannot get there. As one
+     * sum, the level pays so much more that a population can forget the menus.
+     */
     private final Comparator<Result> bestFirst =
-            Comparator.<Result>comparingDouble(this::score).reversed();
+            Comparator.<Result>comparingInt(result -> result.menu().screensLeft())
+                    .thenComparingDouble(this::score).reversed();
     private final Evolution evolution;
     private final Recipe recipe;
     private final Places places = new Places();
@@ -182,6 +187,7 @@ public final class Training {
                 generation, seconds(start), frames(), finished, RUNS_PER_EXAM, distance, duration);
         append("exams.csv", line);
         System.out.print("exam " + line);
+        save(folder.resolve("latest.bin"), weights);
         double exam = finished * 10_000 + distance;
         if (exam > bestExam) {
             bestExam = exam;

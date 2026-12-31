@@ -33,13 +33,18 @@ record Attempt(End end, int distance, int frames, int defeated) {
         return defeated * POINTS_FOR_AN_ENEMY;
     }
 
-    /** Rewards each of the two screens before the level that was left. */
-    double menuScore() {
+    /** @return How many of the two screens before the level were left. */
+    int screensLeft() {
         return switch (end) {
-            case FINISHED -> 2 * POINTS_FOR_EACH_SCREEN;
-            case STUCK_AT_THE_TITLE -> POINTS_FOR_EACH_SCREEN;
-            default -> 0;
-        } - frames * POINTS_PER_FRAME;
+            case STUCK_AT_THE_SELECTION -> 0;
+            case STUCK_AT_THE_TITLE -> 1;
+            default -> 2;
+        };
+    }
+
+    /** Rewards each screen that was left, and doing it quickly. */
+    double menuScore() {
+        return screensLeft() * POINTS_FOR_EACH_SCREEN - frames * POINTS_PER_FRAME;
     }
 
     enum End { FINISHED, DIED, STUCK, STUCK_AT_THE_SELECTION, STUCK_AT_THE_TITLE }

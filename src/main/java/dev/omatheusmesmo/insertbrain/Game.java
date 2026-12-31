@@ -31,16 +31,15 @@ final class Game {
     private static final int PROOF_THAT_IT_GOES_ON = 128;
     private static final double CHANCE_TO_KEEP_A_MOVE = 0.1;
     private static final int PATIENCE = 180;
-    private static final int LONGEST_MENU = 240;
     private static final int LONGEST_RUN = 60 * 180;
     private static final int FRAMES_UNTIL_THE_SELECTION = 150;
+    private static final int LONGEST_MENU = FRAMES_UNTIL_THE_SELECTION + 240;
     private static final int LONGEST_SETUP = 1_200;
 
     private final Nes nes;
     private final MarioMemory memory;
     private final Senses senses = new Senses();
     private final byte[] powerOn;
-    private final byte[] selection;
     private final byte[] level;
 
     private Consumer<Nes> onFrame;
@@ -53,7 +52,6 @@ final class Game {
         memory = new MarioMemory(nes.bus());
         powerOn = nes.saveState();
         hold(Move.NOTHING, FRAMES_UNTIL_THE_SELECTION);
-        selection = nes.saveState();
         while (!memory.isPlaying()) {
             nes.controller1().setPressed(frames / 8 % 4 == 0 ? Button.START.mask() : 0);
             runFrame();
@@ -76,9 +74,12 @@ final class Game {
         return frames;
     }
 
-    /** Leaves the selection of the game and the title. */
+    /**
+     * Turns the console on, and leaves the selection of the game and the title. It begins where the complete runs begin,
+     * because a network that only knew the finished picture of the menu could be lost before it.
+     */
     Attempt playMenu(Network network, RandomGenerator random) {
-        long start = begin(selection, LONGEST_WAIT, random);
+        long start = begin(powerOn, LONGEST_WAIT, random);
         Player player = new Player(network, random);
         while (memory.screen() != Screen.LEVEL) {
             if (frames - start > LONGEST_MENU) {

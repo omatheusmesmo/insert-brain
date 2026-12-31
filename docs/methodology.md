@@ -38,11 +38,13 @@ This is the first one, `plain`. [The research](research.md) found mistakes in it
 - Level: the furthest position in pixels, 1,000 more for the pole, minus 0.1 per frame.
 - Menus: 200 for each screen left behind, minus 0.1 per frame.
 
+Networks are ranked by the number of screens they left behind, and by this score only among equals. At first the sum alone decided, and in [experiment 003](../experiments/003-five-recipes) whole populations forgot the menus, because the level paid more.
+
 Evolution is known for finding holes in a score [7]. Known ones that are closed: standing still ends a try after three seconds without a new furthest position, and going back and forth earns nothing, because only the furthest position counts.
 
 ### Starting in the middle
 
-The menus and the level are trained from saved states of the console, so no time goes to the seconds between them. Going back to a saved state is a known shortcut for games that are hard to explore [8]. The exam has no such help: it begins at the power button.
+The level is trained from a saved state of the console, so no time goes to the seconds before it. The menus are trained from the power button, like the exam. Until experiment 003 they began at the finished picture of the selection, and some networks that knew it were lost from the power button. Going back to a saved state is a known shortcut for games that are hard to explore [8]. The exam has no such help: it begins at the power button.
 
 ## Rules against fooling ourselves
 
