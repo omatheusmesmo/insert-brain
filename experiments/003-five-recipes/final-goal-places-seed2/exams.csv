@@ -1,0 +1,5 @@
+generation,seconds,frames,finished,runs,mean_distance,mean_frames
+0,61,101801,0,20,0,1203
+5,281,488419,0,20,0,1203
+10,547,919696,0,20,0,1203
+15,827,1409341,0,20,0,1203
