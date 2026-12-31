@@ -1,0 +1,12 @@
+seed=1
+threads=6
+weights=4264
+inputs=124
+hidden=32
+Evolution[population=64, parents=8, elite=2]
+levelsPerNetwork=2
+finalists=16
+levelsPerFinalist=6
+frames=5000000
+Recipe[ideas=[FINAL, GOAL, PLACES, STOMP]]
+java=25.0.5+8-LTS

@@ -58,7 +58,7 @@ The level is trained from a saved state of the console, so no time goes to the s
 
 ## Known weak points
 
-- Two tries of the level per network are few, so a lucky network can rank above a better one. The authors of [1] play the best ones again, 30 times each, before they choose the elite. If the best score jumps up and down between generations, this is the first thing to change.
+- Two tries of the level per network are few, so a lucky network can rank above a better one. The authors of [1] play the best ones again, 30 times each, before they choose the elite. We tried it with 6 more tries for the 16 best ones, and in [experiment 004](../experiments/004-five-recipes-again) it got less far with all three seeds, so it is out again.
 - The exam always uses the same 20 draws, so champions can be compared with each other, but it is chosen again and again with the same questions. That is why rule 4 exists.
 
 ## What this does not show

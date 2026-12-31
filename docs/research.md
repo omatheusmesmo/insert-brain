@@ -45,6 +45,8 @@ After the level is passed comes style: breaking blocks, coins and the mushroom, 
 
 An idea that does not help is written down and taken out again.
 
+**What came out:** `final` did not help, against what the table expects. [Experiment 004](../experiments/004-five-recipes-again) has the numbers, and the next recipes do without it.
+
 ## Why not a library
 
 [Jenetics](https://github.com/jenetics/jenetics) is an active library for genetic algorithms in Java. Our own evolution has fewer than 80 lines, and most of the ideas above are about how to score a noisy game, which a library leaves to its user anyway. It will be compared once the level is passed, with the same time and seeds. For methods with gradients, such as PPO, a library like DJL would be the first choice.
