@@ -37,6 +37,8 @@ public final class Training {
     private static final int GENERATIONS_BETWEEN_EXAMS = 5;
     private static final int RUNS_PER_EXAM = 20;
     private static final long EXAM_SEED = 0x5E1F_0A7L;
+    /** About a third of the level: one lucky run is worth 50 pixels of the mean, and not more than all the others. */
+    private static final double POINTS_FOR_A_FINISHED_EXAM = 1_000;
     private static final int RUNS_FOR_THE_VERDICT = 100;
     private static final long VERDICT_SEED = 0xF1A6_901EL;
 
@@ -188,7 +190,7 @@ public final class Training {
         append("exams.csv", line);
         System.out.print("exam " + line);
         save(folder.resolve("latest.bin"), weights);
-        double exam = finished * 10_000 + distance;
+        double exam = distance + POINTS_FOR_A_FINISHED_EXAM * finished / RUNS_PER_EXAM;
         if (exam > bestExam) {
             bestExam = exam;
             champion = weights;
