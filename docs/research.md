@@ -45,7 +45,7 @@ After the level is passed comes style: breaking blocks, coins and the mushroom, 
 
 An idea that does not help is written down and taken out again.
 
-**What came out:** `final` did not help, against what the table expects. [Experiment 004](../experiments/004-five-recipes-again) has the numbers, and the next recipes do without it.
+**What came out:** `final` did not help, against what the table expects. [Experiment 004](../experiments/004-five-recipes-again) has the numbers, and the next recipes do without it. Without it, `places` and `stomp` together got about as far as `plain`, and [experiment 005](../experiments/005-four-times-longer) finished the level for the first time, in 6 of 600 runs.
 
 ## Why not a library
 

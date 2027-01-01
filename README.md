@@ -4,7 +4,7 @@ A small neural network that learns to play Super Mario Bros. from zero. Plain Ja
 
 **The goal:** turn the console on and touch nothing. The network chooses the game in the first menu, presses Start at the title and plays until it passes level 1-1.
 
-> **Status:** the training works and has not finished the level yet. The [experiments](experiments) say where it is.
+> **Status:** the best network finishes the level in 3 of 100 runs, so it is not passed yet. The [experiments](experiments) say where it is.
 
 ## How it works
 

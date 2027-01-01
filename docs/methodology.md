@@ -60,6 +60,7 @@ The level is trained from a saved state of the console, so no time goes to the s
 
 - Two tries of the level per network are few, so a lucky network can rank above a better one. The authors of [1] play the best ones again, 30 times each, before they choose the elite. We tried it with 6 more tries for the 16 best ones, and in [experiment 004](../experiments/004-five-recipes-again) it got less far with all three seeds, so it is out again.
 - The exam always uses the same 20 draws, so champions can be compared with each other, but it is chosen again and again with the same questions. That is why rule 4 exists.
+- The exam counts a finished level as more than any distance. In [experiment 005](../experiments/005-four-times-longer) one lucky run in 20 kept a champion with half the distance of later networks. The next experiment needs another rule.
 
 ## What this does not show
 
