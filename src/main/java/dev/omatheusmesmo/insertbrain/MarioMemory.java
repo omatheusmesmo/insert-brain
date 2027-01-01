@@ -99,6 +99,10 @@ final class MarioMemory {
         return peek(FLOAT_STATE) == 0;
     }
 
+    boolean isStandingStill() {
+        return isOnTheGround() && speedX() == 0;
+    }
+
     boolean isBig() {
         return peek(SIZE) != 0;
     }

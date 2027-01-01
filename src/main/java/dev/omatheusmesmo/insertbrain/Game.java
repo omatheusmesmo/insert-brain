@@ -51,7 +51,7 @@ final class Game {
         nes.apu().setRecording(false);
         memory = new MarioMemory(nes.bus());
         powerOn = nes.saveState();
-        hold(Move.NOTHING, FRAMES_UNTIL_THE_SELECTION);
+        hold(Move.NOTHING.buttons(), FRAMES_UNTIL_THE_SELECTION);
         while (!memory.isPlaying()) {
             nes.controller1().setPressed(frames / 8 % 4 == 0 ? Button.START.mask() : 0);
             runFrame();
@@ -189,12 +189,12 @@ final class Game {
     private long begin(byte[] state, int longestWait, RandomGenerator random) {
         nes.loadState(state);
         long start = frames;
-        hold(Move.NOTHING, random.nextInt(longestWait));
+        hold(Move.NOTHING.buttons(), random.nextInt(longestWait));
         return start;
     }
 
-    private void hold(Move move, int count) {
-        nes.controller1().setPressed(move.buttons());
+    private void hold(int buttons, int count) {
+        nes.controller1().setPressed(buttons);
         for (int frame = 0; frame < count; frame++) {
             runFrame();
         }
@@ -224,11 +224,17 @@ final class Game {
         }
 
         void decide() {
+            Move before = move;
             Move wanted = network.decide(senses.read(memory, move));
             if (random.nextDouble() >= CHANCE_TO_KEEP_A_MOVE) {
                 move = wanted;
             }
-            hold(move, FRAMES_PER_DECISION);
+            if (memory.screen() == Screen.LEVEL) {
+                hold(move.buttonsAtFirst(before, memory.isPlaying() && memory.isStandingStill()), 1);
+                hold(move.buttonsInTheLevel(), FRAMES_PER_DECISION - 1);
+            } else {
+                hold(move.buttons(), FRAMES_PER_DECISION);
+            }
         }
     }
 }

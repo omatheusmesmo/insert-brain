@@ -28,4 +28,24 @@ enum Move {
     int buttons() {
         return buttons;
     }
+
+    /** @return What to press in the level, where Start would stop the game until the time is over. */
+    int buttonsInTheLevel() {
+        return buttons & ~(Button.START.mask() | Button.SELECT.mask());
+    }
+
+    /**
+     * The game only jumps when the button goes down, so a network that kept choosing to jump could hold it in front of a
+     * wall and stand still until the time was over. There, the button goes up for one frame.
+     *
+     * @return What to press in the level in the first frame of a decision
+     */
+    int buttonsAtFirst(Move before, boolean standingStill) {
+        int pressed = buttonsInTheLevel();
+        return standingStill && before.jumps() ? pressed & ~Button.A.mask() : pressed;
+    }
+
+    private boolean jumps() {
+        return (buttons & Button.A.mask()) != 0;
+    }
 }
