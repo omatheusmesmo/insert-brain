@@ -16,6 +16,7 @@ It counts as passed when the champion finishes the level in most of the runs of 
 | Network | One hidden layer of 32 units with tanh, 4,264 weights | Small enough to be cheaper than the emulator, which is what should limit the speed |
 | Output | One of eight moves: nothing, Start, Select, walk, run, jump, running jump, back | Down is missing on purpose, so no pipe can be used as a shortcut |
 | Pace | One decision every 4 frames, 15 per second | Repeating a move for some frames is common practice in work on Atari games [3], and 4 is a usual number |
+| Buttons | In the level, A goes up for one frame when Mario stands still and the move before was a jump too. Start and Select only work in the menus | The game jumps when the button goes down, so holding it in front of a wall does nothing, and Start stops the game |
 
 The network does not see the picture. It gets numbers that a person would have to work out from the screen, and this makes the task easier. Any comparison with projects that learn from pixels has to say so.
 
@@ -60,7 +61,8 @@ The level is trained from a saved state of the console, so no time goes to the s
 
 - Two tries of the level per network are few, so a lucky network can rank above a better one. The authors of [1] play the best ones again, 30 times each, before they choose the elite. We tried it with 6 more tries for the 16 best ones, and in [experiment 004](../experiments/004-five-recipes-again) it got less far with all three seeds, so it is out again.
 - The exam always uses the same 20 draws, so champions can be compared with each other, but it is chosen again and again with the same questions. That is why rule 4 exists.
-- The exam counts a finished level as more than any distance. In [experiment 005](../experiments/005-four-times-longer) one lucky run in 20 kept a champion with half the distance of later networks. The next experiment needs another rule.
+- Until [experiment 005](../experiments/005-four-times-longer) a finished level in the exam counted more than any distance, and one lucky run in 20 kept a champion with half the distance of later networks. Since then the champion is the one with the best mean distance, where each finished run adds 1,000 pixels to its own distance. The 1,000 is a choice, about a third of the level, and nobody measured other values.
+- We help the network with the buttons. Until experiment 005 it could hold the jump button in front of a wall, or stop the game, and the time ran out. Both looked like a failure to learn. A network that got the state of the button and a move to let it go could learn this alone, and we did not try it.
 
 ## What this does not show
 

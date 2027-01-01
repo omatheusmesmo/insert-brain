@@ -42,3 +42,28 @@ The champion stays the champion in the first table, because changing the rule af
 - The champion needs a better rule: the mean distance, where a finished level counts as its distance and a fixed bonus, and not as more than everything else.
 - The staircase comes first. `places` already lets tries begin near it, and that was not enough: 67 runs of `places,stomp` reached the staircase and 16 got past it, against 139 and 53 with `plain`. So the next step is to look at what the network sees in front of the second step, before changing the score again.
 - After that, choosing parents by how they do in different parts of the level, and not by one sum.
+
+## Added later: the staircase was a mistake of ours
+
+1 January 2027. The plan was to look at what the network sees in front of the second step. It sees the step, and it chooses to jump. Mario does not jump because of how we press the buttons, and not because of what the network learned.
+
+- **The jump button never went up.** The game jumps when A goes down, not while it is down. A network that chose "jump" in every decision held A all the time. In the 8 stuck runs that we looked at, A was down for about 170 frames in a row, with Mario standing in front of the step.
+- **Start stops the game.** With the first mistake fixed, we looked at 4 runs that still got stuck, and all of them were paused. The network had pressed Start in the middle of the level, and nothing moved until the time was over.
+
+Now A goes up for one frame when Mario stands still and the move before was a jump too, and Start and Select do nothing inside the level. The same six champions, with the same random numbers of the verdict and **without any new training**:
+
+| Champion | As published above | Jump button fixed | Both fixed |
+|---|---|---|---|
+| `plain`, seed 1 | 2,077, 1 finished | 2,110, 4 finished | 2,157, 6 finished |
+| `plain`, seed 2 | 905, 1 finished | 915, 3 finished | 915, 3 finished |
+| `plain`, seed 3 | 2,045, 3 finished | 2,257, 5 finished | 2,365, 13 finished |
+| `places,stomp`, seed 1 | 1,626, 0 finished | 1,764, 6 finished | 1,790, 10 finished |
+| `places,stomp`, seed 2 | 1,320, 1 finished | 1,496, 2 finished | 1,528, 2 finished |
+| `places,stomp`, seed 3 | 1,882, 0 finished | 2,010, 0 finished | 2,010, 0 finished |
+| **Finished, of 600** | **6** | **20** | **34** |
+
+The last network of `plain` with seed 2, the one that the lucky run kept away from the title, finished 0 of 100 before and 20 of 100 now. That is more than any champion, so the bad rule for the champion cost more than it looked.
+
+**A stricter rule was worse.** The first version let A go in every decision on the ground. The champion of `plain` with seed 3 fell from 2,045 to 619, because these networks had learned to play with the button as it was. The softer rule only acts where Mario was stuck anyway.
+
+**What is still open.** 26 of the 300 runs of `plain` still get stuck on the first staircase, and we have not looked at why. And these networks were trained with the broken controls. The next experiment trains from zero with the fixed ones and with a champion chosen by the mean distance, where a finished run adds 1,000 pixels to its own distance.
